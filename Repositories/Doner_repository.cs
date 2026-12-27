@@ -16,7 +16,7 @@ namespace exe1.Repositories
 
         public async Task<IEnumerable<Donors>> GetDonors()
         {
-            return await context.Donors.ToListAsync();
+            return await context.Donors.Include(d => d.Prizes).ToListAsync();
         }
 
         public async Task<Donors> AddNewDoners(Donors donor)

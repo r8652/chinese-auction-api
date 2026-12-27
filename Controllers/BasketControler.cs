@@ -43,10 +43,11 @@ namespace exe1.Controllers
             return Ok(PrizeListDto.From(await basket_Service.theMostExpensivePrize()));
         }
 
-        [HttpDelete("{id}/DeleteItem")]
-        public async Task<IActionResult> DeleteItem(int id)
+        // מסיר מהסל את כל הכרטיסים של מתנה אחת
+        [HttpDelete("DeleteItem/{prizeId}")]
+        public async Task<IActionResult> DeleteItem(int prizeId)
         {
-            var result = await basket_Service.RemoveItemFromBasket(id, CurrentUserId);
+            var result = await basket_Service.RemoveItemFromBasket(prizeId, CurrentUserId);
 
             if (!result)
             {

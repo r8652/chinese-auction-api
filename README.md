@@ -1,6 +1,6 @@
 # Chinese Auction API
 
-Server side of a Chinese auction system: donors contribute prizes, users buy tickets, and a winner is drawn at random for each prize. The client is built with Angular.
+Server side of a Chinese auction system: donors contribute prizes, users buy tickets, and a winner is drawn at random for each prize. The Angular client is in a separate repository: [chinese-auction-client](https://github.com/r8652/chinese-auction-client).
 
 ## Features
 

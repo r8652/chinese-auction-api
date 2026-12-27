@@ -7,7 +7,7 @@ namespace exe1.Interfaces
     {
         Task AddToBasket(Basket basketItem);
 
-        Task<bool> DeleteFromBasket(int basketId, int userId);
+        Task<bool> DeleteFromBasket(int prizeId, int userId);
         Task<Prize> GetPrizeById(int prizeId);
         Task<IEnumerable<DtoListOrders>> GetPurchasesByPrize(int prizeId);
         Task<IEnumerable<Prize>> TheMostPurchasedPrizes();

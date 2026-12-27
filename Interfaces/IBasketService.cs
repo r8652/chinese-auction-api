@@ -13,7 +13,7 @@ namespace exe1.Interfaces
         Task<Prize> TheMostPurchasedPrizes();
 
         Task<Prize> theMostExpensivePrize();
-        Task<bool> RemoveItemFromBasket(int basketId, int userId);
+        Task<bool> RemoveItemFromBasket(int prizeId, int userId);
         Task AddItemToBasketAsync(int userId, int prizeId);
         Task<Basket> GetBasketByUserIdAsync(int userId);     
          Task<string> CompleteOrder(int userId);

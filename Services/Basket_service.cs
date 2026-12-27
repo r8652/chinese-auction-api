@@ -47,9 +47,9 @@ namespace exe1.Services
             return theMostExpensivePrize;
         }
         //
-        public async Task<bool> RemoveItemFromBasket(int basketId, int userId)
+        public async Task<bool> RemoveItemFromBasket(int prizeId, int userId)
         {
-            return await repository.DeleteFromBasket(basketId, userId);
+            return await repository.DeleteFromBasket(prizeId, userId);
         }
 
         public async Task AddItemToBasketAsync(int userId, int prizeId)

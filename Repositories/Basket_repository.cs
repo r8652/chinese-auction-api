@@ -40,17 +40,16 @@ namespace exe1.Repositories
             return result;
         }
         //DeleteFromBasket
-        public async Task<bool> DeleteFromBasket(int basketId, int userId)
+        public async Task<bool> DeleteFromBasket(int prizeId, int userId)
         {
-            // הבדיקה של userId מונעת מחיקה של סל של משתמש אחר
-            var basketItem = await context.Basket.FirstOrDefaultAsync(b => b.Id == basketId && b.User_id == userId);
-            if (basketItem == null) return false;
+            // רק כרטיסים של המשתמש עצמו שעדיין בסל. כרטיס שנרכש לא נמחק
+            var tickets = await context.Tickets
+                .Where(t => t.UserId == userId && t.PrizeId == prizeId
+                    && t.BasketId != null && t.date == DateTime.MinValue)
+                .ToListAsync();
+            if (tickets.Count == 0) return false;
 
-            var relatedTickets = await context.Tickets.Where(t => t.BasketId == basketId).ToListAsync();
-            context.Tickets.RemoveRange(relatedTickets);
-
-            context.Basket.Remove(basketItem);
-
+            context.Tickets.RemoveRange(tickets);
             await context.SaveChangesAsync();
             return true;
         }
